@@ -53,7 +53,7 @@ def view(path: tuple[str], headless: bool) -> None:
                 '"python -m '
                 'napari_spatialdata view data.zarr"'
             )
-            return
+            raise click.exceptions.Exit(1)
         sdata = sd.SpatialData.read(p)
         sdatas.append(sdata)
 
