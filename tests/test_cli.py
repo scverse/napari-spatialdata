@@ -28,6 +28,16 @@ def test_view_path_not_exists():
         Viewer.close_all()
 
 
+@pytest.mark.usefixtures("mock_app_model")
+def test_view_path_is_file(tmp_path: Path, caplog):
+    path = tmp_path / "data.zarr"
+    path.touch()
+    runner = CliRunner()
+    result = runner.invoke(cli, ["view", str(path), "--headless"], catch_exceptions=False)
+    assert result.exit_code == 1
+    assert ".zarr storage not found" in caplog.text
+
+
 # added due to this https://github.com/napari/napari/issues/8214#issuecomment-3188565917
 @pytest.mark.usefixtures("mock_app_model")
 def test_view_path_is_dir():
